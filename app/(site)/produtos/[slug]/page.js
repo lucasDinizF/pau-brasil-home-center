@@ -45,7 +45,7 @@ export default async function PaginaDoProduto({ params }) {
   if (!produto) notFound();
 
   const { categoria } = produto;
-  const linkCategoria = `/?categoria=${categoria.slug}#produtos`;
+  const linkCategoria = `/produtos?categoria=${categoria.slug}`;
   const site = urlDoSite();
 
   return (
@@ -56,7 +56,7 @@ export default async function PaginaDoProduto({ params }) {
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Início", item: site },
-            { "@type": "ListItem", position: 2, name: categoria.nome, item: `${site}/?categoria=${categoria.slug}` },
+            { "@type": "ListItem", position: 2, name: categoria.nome, item: `${site}/produtos?categoria=${categoria.slug}` },
             { "@type": "ListItem", position: 3, name: produto.nome },
           ],
         }}
@@ -64,7 +64,7 @@ export default async function PaginaDoProduto({ params }) {
       <nav aria-label="Você está em" className="trilha">
         <ol>
           <li>
-            <Link href="/#produtos">Produtos</Link>
+            <Link href="/produtos">Produtos</Link>
             <ChevronRight size={16} aria-hidden />
           </li>
           <li>

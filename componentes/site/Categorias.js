@@ -1,18 +1,8 @@
-"use client";
-
+import Link from "next/link";
 import { IconeCategoria } from "@/componentes/Icones";
-import { definirFiltro } from "@/lib/filtro";
 
 export function Categorias({ categorias }) {
   if (!categorias.length) return null;
-
-  function abrir(evento, slug) {
-    if (evento.metaKey || evento.ctrlKey || evento.shiftKey) return;
-    evento.preventDefault();
-    definirFiltro({ categoria: slug, busca: "" });
-    document.getElementById("produtos").scrollIntoView();
-    document.getElementById("titulo-produtos").focus({ preventScroll: true });
-  }
 
   return (
     <section className="secao categorias" aria-labelledby="titulo-categorias">
@@ -21,10 +11,10 @@ export function Categorias({ categorias }) {
         <ul className="grade-categorias">
           {categorias.map((c) => (
             <li key={c.id}>
-              <a href={`/?categoria=${c.slug}#produtos`} onClick={(e) => abrir(e, c.slug)}>
+              <Link href={`/produtos?categoria=${c.slug}`}>
                 <IconeCategoria nome={c.icone} />
                 <span>{c.nome}</span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

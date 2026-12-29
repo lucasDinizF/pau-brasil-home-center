@@ -20,7 +20,8 @@ function Vazio({ titulo, texto, children }) {
   );
 }
 
-export function Catalogo({ categorias, produtos, erro }) {
+/** Usado na página inicial e, com "pagina", na página /produtos. */
+export function Catalogo({ categorias, produtos, erro, pagina }) {
   const filtro = useFiltro();
   const { busca } = filtro;
   const categoria = categorias.find((c) => c.slug === filtro.categoria);
@@ -143,9 +144,14 @@ export function Catalogo({ categorias, produtos, erro }) {
   return (
     <section id="produtos" className="secao catalogo" aria-labelledby="titulo-produtos">
       <div className="container">
-        <h2 id="titulo-produtos" tabIndex={-1}>
-          Nossos produtos
-        </h2>
+        {pagina ? (
+          <>
+            <h1 id="titulo-produtos">{categoria?.nome ?? "Nossos produtos"}</h1>
+            <h2 className="so-leitor">Lista de produtos</h2>
+          </>
+        ) : (
+          <h2 id="titulo-produtos">Nossos produtos</h2>
+        )}
         {conteudo()}
       </div>
     </section>

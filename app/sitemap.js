@@ -8,6 +8,7 @@ export default async function sitemap() {
   const produtos = await buscarEnderecosDosProdutos();
   return [
     { url: site, changeFrequency: "weekly", priority: 1 },
+    { url: `${site}/produtos`, changeFrequency: "weekly", priority: 0.9 },
     ...produtos.map((p) => ({
       url: `${site}/produtos/${p.slug}`,
       lastModified: p.atualizado_em,
