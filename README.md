@@ -84,7 +84,23 @@ npm run dev
 - Site: <http://localhost:3000>
 - Administração: <http://localhost:3000/admin> (não há link no site; guarde nos favoritos)
 
-## 8. Publicar na Vercel
+## 8. Publicar
+
+Escolha **uma** das opções. O código já está no GitHub? Então pule a etapa de envio.
+
+### Opção A: Netlify (gratuita)
+
+1. Crie uma conta em <https://www.netlify.com> entrando com o GitHub e escolha o plano **Free**.
+2. Clique em **Add new project > Import an existing project**, escolha **GitHub** e o repositório. As configurações de build já vêm prontas do arquivo `netlify.toml`.
+3. Antes de publicar, abra **Environment variables** e adicione as três chaves da tabela do passo 4, com os mesmos nomes.
+4. Clique em **Deploy**. O endereço termina em `.netlify.app`; dá para mudar o nome nas configurações do projeto.
+5. Domínio próprio: adicione em **Domain management** e crie a variável `NEXT_PUBLIC_SITE_URL` com o endereço completo.
+
+Mudou alguma variável? Em **Deploys**, clique em **Trigger deploy** para valer.
+
+O plano gratuito tem um limite mensal de créditos. Se ele acabar, o site fica fora do ar até o mês seguinte. Cada publicação do código gasta créditos; cadastrar produtos no `/admin` não é uma publicação.
+
+### Opção B: Vercel (paga para uso comercial)
 
 1. Crie uma conta em <https://github.com> e um repositório **privado**. Envie o projeto para ele. O jeito mais fácil é o [GitHub Desktop](https://desktop.github.com): **File > Add local repository**, escolha a pasta e clique em **Publish repository**. O `.env.local` fica de fora automaticamente.
 2. Crie uma conta em <https://vercel.com> entrando com o GitHub. Clique em **Add New > Project** e importe o repositório.
@@ -94,7 +110,11 @@ npm run dev
 
 Mudou alguma variável? Vá em **Deployments > ⋯ > Redeploy** para valer.
 
-Sobre os planos: o plano gratuito da Vercel (Hobby) é para uso pessoal e não comercial, então confira qual plano se aplica à loja. No Supabase, projetos gratuitos podem ser pausados depois de um tempo sem uso.
+O plano gratuito da Vercel (Hobby) é só para uso pessoal e não comercial. Para a loja, o plano é o Pro.
+
+### Sobre o Supabase
+
+Projetos gratuitos são pausados após cerca de 1 semana sem uso. Se acontecer, clique em **Restore project** no painel.
 
 ## Usar a administração
 
@@ -115,7 +135,7 @@ Telefone, endereço, horários e pagamentos ficam em `lib/config.js`. As unidade
 | "Este usuário não é administrador da loja" | Refaça a parte 2 do passo 6 e confira o e-mail |
 | "Não foi possível carregar os produtos agora" | Confira as chaves e se o SQL foi executado; veja o erro no terminal |
 | "Falta a chave secreta" ao salvar | Preencha `SUPABASE_SECRET_KEY` e reinicie |
-| O site publicado está vazio | Confira as variáveis na Vercel e faça **Redeploy** |
+| O site publicado está vazio | Confira as variáveis na Netlify ou na Vercel e publique de novo |
 | Projeto pausado | No painel do Supabase, clique em **Restore project** |
 
 ## Comandos
